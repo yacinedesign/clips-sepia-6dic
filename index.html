@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clips 6-dic · filtro sepia</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #0e0f12; color: #e9e9ee; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .sub { color: #a3a3ad; margin: 0 0 18px; font-size: 15px; }
+  ol.pasos { margin: 0 0 24px; padding-left: 20px; color: #c9c9d1; font-size: 15px; }
+  ol.pasos li { margin: 3px 0; }
+  section { background: #17181d; border: 1px solid #26272e; border-radius: 14px; padding: 14px; margin: 0 0 18px; }
+  h2 { font-size: 18px; margin: 0 0 2px; }
+  .tema { color: #a3a3ad; font-size: 14px; margin: 0 0 12px; }
+  video { width: 100%; max-height: 62vh; background: #000; border-radius: 10px; display: block; }
+  .botones { display: grid; gap: 8px; margin-top: 12px; }
+  .btn { display: block; text-align: center; padding: 13px 12px; border-radius: 10px; font-weight: 650; text-decoration: none; border: 0; font-size: 16px; cursor: pointer; width: 100%; font-family: inherit; }
+  .b1 { background: #f2f2f5; color: #111; }
+  .b2 { background: #2a2b33; color: #f2f2f5; }
+  .btn:disabled { opacity: .7; }
+  textarea { width: 100%; margin-top: 12px; background: #0e0f12; color: #e9e9ee; border: 1px solid #2f3038; border-radius: 10px; padding: 10px; font-family: inherit; font-size: 14px; line-height: 1.4; resize: none; height: 132px; }
+  .ok { color: #8fd694; font-size: 14px; min-height: 18px; margin-top: 4px; text-align: center; }
+  .solo { display: block; text-align: center; color: #a3a3ad; font-size: 14px; margin-top: 6px; }
+  .nota { color: #8c8c96; font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Clips del 6 de diciembre</h1>
+  <p class="sub">Los tres con el filtro nuevo (sepia, bordes desenfocados). Toca «Guardar vídeo» y elige «Guardar» en el menú del móvil.</p>
+
+  <section>
+    <h2>1 · En busca de la felicidad</h2>
+    <p class="tema">«Si tienes un sueño, tienes que protegerlo». Doblaje de España, filtro sepia. 39 s.</p>
+    <video src="1_felicidad_sueno.mp4" controls playsinline preload="metadata"></video>
+    <div class="botones">
+      <button class="btn b1" data-guardar="1_felicidad_sueno.mp4">Guardar vídeo</button>
+    </div>
+    <a class="solo" href="1_felicidad_sueno.mp4" download>Descargar el archivo</a>
+  </section>
+
+  <section>
+    <h2>2 · La rutina de Shaw</h2>
+    <p class="tema">Edit sin música y sin texto, filtro sepia. 22 s. Va en silencio: ponle el sonido desde TikTok.</p>
+    <video src="2_shaw_rutina.mp4" controls playsinline preload="metadata"></video>
+    <div class="botones">
+      <button class="btn b1" data-guardar="2_shaw_rutina.mp4">Guardar vídeo</button>
+    </div>
+    <a class="solo" href="2_shaw_rutina.mp4" download>Descargar el archivo</a>
+  </section>
+
+  <section>
+    <h2>3 · Garra: la obsesión</h2>
+    <p class="tema">«La obsesión siempre gana al talento». Solo la conversación, doblaje de España, filtro sepia. 34 s.</p>
+    <video src="3_garra_obsesion.mp4" controls playsinline preload="metadata"></video>
+    <div class="botones">
+      <button class="btn b1" data-guardar="3_garra_obsesion.mp4">Guardar vídeo</button>
+    </div>
+    <a class="solo" href="3_garra_obsesion.mp4" download>Descargar el archivo</a>
+  </section>
+
+</main>
+<script>
+  // Copiar la descripción
+  document.querySelectorAll('[data-copiar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-copiar');
+      var t = document.getElementById(id);
+      var aviso = document.getElementById(id + '-ok');
+      function hecho() { aviso.textContent = 'Copiada'; setTimeout(function () { aviso.textContent = ''; }, 2500); }
+      function aMano() {
+        t.removeAttribute('readonly'); t.focus(); t.select(); t.setSelectionRange(0, 99999);
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        t.setAttribute('readonly', '');
+        if (ok) hecho(); else aviso.textContent = 'Mantén pulsado el texto y cópialo';
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t.value).then(hecho, aMano);
+      } else { aMano(); }
+    });
+  });
+
+  // Guardar el vídeo: primero se descarga en la página y luego se abre el menú de compartir del móvil
+  var archivos = {};
+  function descargaDirecta(f) {
+    var a = document.createElement('a'); a.href = f; a.download = f;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  document.querySelectorAll('[data-guardar]').forEach(function (b) {
+    var f = b.getAttribute('data-guardar');
+    b.addEventListener('click', async function () {
+      if (!archivos[f]) {
+        b.disabled = true; b.textContent = 'Preparando…';
+        try {
+          var blob = await (await fetch(f)).blob();
+          archivos[f] = new File([blob], f, { type: 'video/mp4' });
+        } catch (e) { b.disabled = false; b.textContent = 'Guardar vídeo'; descargaDirecta(f); return; }
+        b.disabled = false;
+        var puede = navigator.canShare && navigator.canShare({ files: [archivos[f]] });
+        if (!puede) { b.textContent = 'Guardar vídeo'; descargaDirecta(f); return; }
+        b.textContent = 'Listo: toca otra vez para guardar';
+        return;
+      }
+      try {
+        await navigator.share({ files: [archivos[f]] });
+        b.textContent = 'Guardar vídeo';
+      } catch (e) {
+        if (!(e && e.name === 'AbortError')) descargaDirecta(f);
+        b.textContent = 'Guardar vídeo';
+      }
+    });
+  });
+</script>
+</body>
+</html>
